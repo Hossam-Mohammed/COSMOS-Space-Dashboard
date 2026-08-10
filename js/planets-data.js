@@ -1,0 +1,98 @@
+/**
+ * Fallback reference data for the 8 planets.
+ * Field names mirror the Solar System OpenData API (api.le-systeme-solaire.net)
+ * so this can be used interchangeably with a live API response.
+ * Used when no API token is configured, or when a live fetch fails.
+ */
+const FALLBACK_PLANETS = [
+  {
+    id: "mercure", englishName: "Mercury", isPlanet: true, bodyType: "Planet",
+    moons: null, semimajorAxis: 57909050, perihelion: 46001200, aphelion: 69816900,
+    eccentricity: 0.2056, inclination: 7.01, mass: { massValue: 3.3011, massExponent: 23 },
+    vol: { volValue: 6.083, volExponent: 10 }, density: 5.427, gravity: 3.7, escape: 4250,
+    meanRadius: 2439.4, sideralOrbit: 87.97, sideralRotation: 1407.6,
+    discoveredBy: "Known since antiquity", discoveryDate: "Ancient", axialTilt: 0.034, avgTemp: 440,
+    color: ["#8c8c8c", "#5c5c5c"],
+    description: "Mercury is the smallest and innermost planet in the Solar System. It has the most eccentric orbit of any planet and swings between extreme temperatures with almost no atmosphere to retain heat.",
+    facts: ["Smallest planet in the solar system", "No moons or rings", "A year lasts only 88 Earth days", "Surface is heavily cratered like our Moon"],
+  },
+  {
+    id: "venus", englishName: "Venus", isPlanet: true, bodyType: "Planet",
+    moons: null, semimajorAxis: 108208000, perihelion: 107477000, aphelion: 108939000,
+    eccentricity: 0.0068, inclination: 3.39, mass: { massValue: 4.8675, massExponent: 24 },
+    vol: { volValue: 9.2843, volExponent: 11 }, density: 5.243, gravity: 8.87, escape: 10360,
+    meanRadius: 6051.8, sideralOrbit: 224.7, sideralRotation: -5832.5,
+    discoveredBy: "Known since antiquity", discoveryDate: "Ancient", axialTilt: 177.4, avgTemp: 737,
+    color: ["#e8c78a", "#c9a15f"],
+    description: "Venus is the hottest planet thanks to a runaway greenhouse effect, wrapped in thick clouds of sulfuric acid. It rotates backwards compared to most planets, so the sun rises in the west.",
+    facts: ["Hottest planet in the solar system", "Rotates in the opposite direction to Earth", "Brightest natural object in our night sky after the Moon", "Surface pressure is 90x that of Earth"],
+  },
+  {
+    id: "terre", englishName: "Earth", isPlanet: true, bodyType: "Planet",
+    moons: [{ moon: "Moon" }], semimajorAxis: 149600000, perihelion: 147095000, aphelion: 152100000,
+    eccentricity: 0.0167, inclination: 0.0, mass: { massValue: 5.9722, massExponent: 24 },
+    vol: { volValue: 1.08321, volExponent: 12 }, density: 5.514, gravity: 9.8, escape: 11186,
+    meanRadius: 6371, sideralOrbit: 365.25, sideralRotation: 23.93,
+    discoveredBy: "Known since antiquity", discoveryDate: "Ancient", axialTilt: 23.44, avgTemp: 288,
+    color: ["#3b82f6", "#1e3a8a"],
+    description: "Earth is the third planet from the Sun and the only astronomical object known to harbor life. About 29% of Earth's surface is land; the rest is covered by oceans, seas, and other bodies of water.",
+    facts: ["Only known planet with liquid water on its surface", "Atmosphere contains 78% nitrogen", "Magnetic field protects us from solar wind", "Formed roughly 4.54 billion years ago"],
+  },
+  {
+    id: "mars", englishName: "Mars", isPlanet: true, bodyType: "Planet",
+    moons: [{ moon: "Phobos" }, { moon: "Deimos" }], semimajorAxis: 227939200, perihelion: 206650000, aphelion: 249200000,
+    eccentricity: 0.0935, inclination: 1.85, mass: { massValue: 6.4171, massExponent: 23 },
+    vol: { volValue: 1.6318, volExponent: 11 }, density: 3.9335, gravity: 3.71, escape: 5030,
+    meanRadius: 3389.5, sideralOrbit: 686.98, sideralRotation: 24.62,
+    discoveredBy: "Known since antiquity", discoveryDate: "Ancient", axialTilt: 25.19, avgTemp: 210,
+    color: ["#c1440e", "#7a2a0a"],
+    description: "Mars, the Red Planet, gets its color from iron oxide dust covering its surface. It hosts the largest volcano and canyon in the solar system, and is a prime target in the search for past microbial life.",
+    facts: ["Home to Olympus Mons, the tallest volcano known", "Has two small, irregularly shaped moons", "A day on Mars is about 24 hours 37 minutes", "Thin atmosphere is mostly carbon dioxide"],
+  },
+  {
+    id: "jupiter", englishName: "Jupiter", isPlanet: true, bodyType: "Planet",
+    moons: new Array(95).fill({ moon: "moon" }), semimajorAxis: 778570000, perihelion: 740595000, aphelion: 816363000,
+    eccentricity: 0.0489, inclination: 1.303, mass: { massValue: 1.8982, massExponent: 27 },
+    vol: { volValue: 1.43128, volExponent: 15 }, density: 1.326, gravity: 24.79, escape: 59500,
+    meanRadius: 69911, sideralOrbit: 4332.8, sideralRotation: 9.93,
+    discoveredBy: "Known since antiquity", discoveryDate: "Ancient", axialTilt: 3.13, avgTemp: 165,
+    color: ["#d9b382", "#a9744f"],
+    description: "Jupiter is the largest planet in the Solar System, a gas giant famous for its Great Red Spot — a storm larger than Earth that has raged for centuries. Its strong gravity has swept up dozens of moons.",
+    facts: ["Largest planet in the solar system", "The Great Red Spot is a storm bigger than Earth", "Has the shortest day of any planet", "Has at least 95 known moons"],
+  },
+  {
+    id: "saturne", englishName: "Saturn", isPlanet: true, bodyType: "Planet",
+    moons: new Array(146).fill({ moon: "moon" }), semimajorAxis: 1433530000, perihelion: 1352550000, aphelion: 1514500000,
+    eccentricity: 0.0565, inclination: 2.485, mass: { massValue: 5.6834, massExponent: 26 },
+    vol: { volValue: 8.2713, volExponent: 14 }, density: 0.687, gravity: 10.44, escape: 35500,
+    meanRadius: 58232, sideralOrbit: 10755.7, sideralRotation: 10.7,
+    discoveredBy: "Known since antiquity", discoveryDate: "Ancient", axialTilt: 26.73, avgTemp: 134,
+    color: ["#e8d5a3", "#c4a875"],
+    description: "Saturn is famous for its spectacular ring system made of ice and rock. It is the least dense planet in the Solar System — it would float in water — and hosts more confirmed moons than any other planet.",
+    facts: ["Iconic ring system spans up to 282,000 km wide", "Least dense planet — it could float in water", "Has more moons than any other planet", "Winds can reach 1,800 km/h"],
+  },
+  {
+    id: "uranus", englishName: "Uranus", isPlanet: true, bodyType: "Planet",
+    moons: new Array(28).fill({ moon: "moon" }), semimajorAxis: 2875040000, perihelion: 2741300000, aphelion: 3008810000,
+    eccentricity: 0.0457, inclination: 0.773, mass: { massValue: 8.681, massExponent: 25 },
+    vol: { volValue: 6.833, volExponent: 13 }, density: 1.271, gravity: 8.69, escape: 21300,
+    meanRadius: 25362, sideralOrbit: 30688.5, sideralRotation: -17.24,
+    discoveredBy: "William Herschel", discoveryDate: "1781", axialTilt: 97.77, avgTemp: 76,
+    color: ["#9de0e0", "#5fb8b8"],
+    description: "Uranus is an ice giant that rotates on its side, likely the result of an ancient collision. Its pale blue-green color comes from methane in its atmosphere absorbing red light.",
+    facts: ["Rotates almost perpendicular to its orbit", "First planet discovered with a telescope", "Coldest planetary atmosphere in the solar system", "Has a faint ring system"],
+  },
+  {
+    id: "neptune", englishName: "Neptune", isPlanet: true, bodyType: "Planet",
+    moons: new Array(16).fill({ moon: "moon" }), semimajorAxis: 4500000000, perihelion: 4460976000, aphelion: 4536874000,
+    eccentricity: 0.0113, inclination: 1.77, mass: { massValue: 1.02413, massExponent: 26 },
+    vol: { volValue: 6.254, volExponent: 13 }, density: 1.638, gravity: 11.15, escape: 23500,
+    meanRadius: 24622, sideralOrbit: 60182, sideralRotation: 16.11,
+    discoveredBy: "Urbain Le Verrier / Johann Galle", discoveryDate: "1846", axialTilt: 28.32, avgTemp: 72,
+    color: ["#4169e1", "#1e3a9e"],
+    description: "Neptune is the most distant planet from the Sun and the windiest, with storms reaching supersonic speeds. It was the first planet located through mathematical prediction rather than direct observation.",
+    facts: ["Strongest winds in the solar system, up to 2,100 km/h", "Takes 165 Earth years to orbit the Sun", "Found by math before it was seen", "Has a Great Dark Spot storm system"],
+  },
+];
+
+const PLANET_ORDER = ["mercure", "venus", "terre", "mars", "jupiter", "saturne", "uranus", "neptune"];
